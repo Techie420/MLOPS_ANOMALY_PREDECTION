@@ -1,0 +1,23 @@
+APINAME,API_ENDPOINT_URL,REQUEST_OBJ,RESPONSE_OBJ,ERROR_CODE,ERROR_MSG,CREATE_DATE,SERVICE_NAME,ORDER_REF_NUM
+FetchBalance,/twid/fetchBalance,"{\"mobile\":\"8433986716\",\"amount\":170}","{\"status\":\"SUCCESS\",\"points\":120}",,"",2025-01-05 08:39:10,JOP_CORE_TWID,ORD001
+FetchBalance,/twid/fetchBalance,"{\"mobile\":\"8433986716\",\"amount\":170}","{\"status\":\"FAIL\",\"message\":\"No Points Found\",\"error_code\":\"10\"}",10,"No Points Found",2025-01-05 08:39:12,JOP_CORE_TWID,ORD002
+FetchBalance,/twid/fetchBalance,"{\"mobile\":\"8825594523\",\"amount\":427}","{\"status\":\"FAIL\",\"message\":\"No Points Found\",\"error_code\":\"10\"}",10,"No Points Found",2025-01-05 10:00:57,JOP_CORE_TWID,ORD003
+FetchBalance,/twid/fetchBalance,"{\"mobile\":\"8790989885\",\"amount\":6999}","{\"status\":\"FAIL\",\"message\":\"No Points Found\",\"error_code\":\"10\"}",10,"No Points Found",2025-01-05 12:16:59,JOP_CORE_TWID,ORD004
+FetchBalance,/twid/fetchBalance,"{\"mobile\":\"8688880532\",\"amount\":655}","{\"status\":\"FAIL\",\"message\":\"No Points Found\",\"error_code\":\"10\"}",10,"No Points Found",2025-01-05 13:21:59,JOP_CORE_TWID,ORD005
+FetchBalance,/twid/fetchBalance,"{\"mobile\":\"8688880532\",\"amount\":805}","{\"status\":\"FAIL\",\"message\":\"No Points Found\",\"error_code\":\"10\"}",10,"No Points Found",2025-01-05 13:27:05,JOP_CORE_TWID,ORD006
+ProxyCall,/twid/fetchBalance,"{...}","",E_CONN,"Connection prematurely closed BEFORE response",2025-11-07 13:24:56,JOP_CORE_TWID,ORD007
+ProxyCall,/twid/fetchBalance,"{...}","",E_TIMEOUT,"handshake timed out after 10000ms",2025-11-28 20:03:17,JOP_CORE_TWID,ORD008
+ProxyCall,/twid/fetchBalance,"{...}","",E_TIMEOUT,"handshake timed out after 10000ms",2025-11-28 20:24:27,JOP_CORE_TWID,ORD009
+ProxyCall,/twid/fetchBalance,"{...}","",E_BLOCK,"block()/blockFirst()/blockLast() are blocking",2025-12-01 17:57:46,JOP_CORE_TWID,ORD010
+ProxyCall,/twid/fetchBalance,"{...}","",E_BLOCK,"block()/blockFirst()/blockLast() are blocking",2025-12-01 18:22:11,JOP_CORE_TWID,ORD011
+ProxyCall,/twid/fetchBalance,"{...}","",E_TIMEOUT,"handshake timed out after 10000ms",2025-12-02 10:39:00,JOP_CORE_TWID,ORD012
+ProxyCall,/twid/fetchBalance,"{...}","",E_TIMEOUT,"handshake timed out after 10000ms",2025-12-05 20:07:42,JOP_CORE_TWID,ORD013
+ProxyCall,/twid/fetchBalance,"{...}","",E_TIMEOUT,"handshake timed out after 10000ms",2025-12-09 20:18:56,JOP_CORE_TWID,ORD014
+ProxyCall,/twid/fetchBalance,"{...}","",E_TIMEOUT,"handshake timed out after 10000ms",2025-12-10 20:37:45,JOP_CORE_TWID,ORD015
+ProxyCall,/twid/fetchBalance,"{...}","",E_TIMEOUT,"handshake timed out after 10000ms",2025-12-11 07:55:17,JOP_CORE_TWID,ORD016
+FetchBalance,/twid/fetchBalance,"{\"mobile\":\"9000000001\",\"amount\":120}","{\"status\":\"SUCCESS\",\"points\":95}",,"",2025-12-12 09:10:00,JOP_CORE_TWID,ORD017
+FetchBalance,/twid/fetchBalance,"{\"mobile\":\"9000000002\",\"amount\":450}","{\"status\":\"SUCCESS\",\"points\":210}",,"",2025-12-12 09:15:00,JOP_CORE_TWID,ORD018
+FetchBalance,/twid/fetchBalance,"{\"mobile\":\"9000000003\",\"amount\":999}","{\"status\":\"FAIL\",\"message\":\"TWID system down\",\"error_code\":\"E_SYS\"}",E_SYS,"TWID system down",2025-12-12 09:20:00,JOP_CORE_TWID,ORD019
+FetchBalance,/twid/fetchBalance,"{\"mobile\":\"9000000004\",\"amount\":50}","{\"status\":\"SUCCESS\",\"points\":30}",,"",2025-12-12 09:25:00,JOP_CORE_TWID,ORD020
+
+

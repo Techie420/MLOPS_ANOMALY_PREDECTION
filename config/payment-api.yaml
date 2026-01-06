@@ -1,0 +1,45 @@
+# Configuration for payment-api service log anomaly detection
+
+service:
+  name: payment-api
+  log_file: logs/payment-api.log
+  output_dir: output
+
+# Feature extraction settings
+features:
+  # Log level mappings (for encoding)
+  log_levels:
+    DEBUG: 0
+    INFO: 1
+    WARN: 2
+    ERROR: 3
+    CRITICAL: 4
+  
+  # Latency extraction pattern
+  latency_pattern: "latency=([0-9]+)ms"
+  
+  # Time-based features to extract
+  time_features:
+    - hour_of_day
+    - day_of_week
+    - minute_of_hour
+
+# Isolation Forest model parameters
+model:
+  contamination: 0.1  # Expected proportion of anomalies (10%)
+  random_state: 42
+  n_estimators: 100
+  max_samples: "auto"  # Can be "auto", int, or float
+
+# Visualization settings
+visualization:
+  figure_size: [12, 6]
+  dpi: 100
+  anomaly_color: "#FF4444"
+  normal_color: "#4444FF"
+  plot_format: "png"
+  output_prefix: "payment-api"
+
+
+
+

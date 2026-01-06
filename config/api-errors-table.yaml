@@ -1,0 +1,67 @@
+# Configuration for API error table anomaly detection
+# This config is for Oracle table structure with API error details
+
+service:
+  name: api-errors-table
+  # For database mode, this can be a default connection string or left as-is for CSV.
+  # When using --input-type database, the connection string will come from:
+  # - --data-file CLI arg (preferred), or
+  # - database.connection_string below.
+  log_file: logs/api_errors_table.csv
+  output_dir: output
+
+# Feature extraction settings
+features:
+  # Time-based features to extract from CREATE_DATE
+  time_features:
+    - hour_of_day
+    - day_of_week
+    - minute_of_hour
+  
+  # Note: API error table features are automatically extracted:
+  # - API name encoding
+  # - Error code encoding
+  # - Error message patterns
+  # - Service name encoding
+  # - Request/Response object features
+  # - Order reference number features
+
+# Database settings for Oracle JOP_API_MONITORING_ERR_DTLS table
+database:
+  # Example Oracle connection string using cx_Oracle + SQLAlchemy:
+  # connection_string: "oracle+cx_oracle://user:password@host:1521/SERVICE_NAME"
+  # You can also override this from the CLI with --data-file.
+  connection_string: "oracle+cx_oracle://RTSS:Eqxtm9#u@10.135.25.108:1521/RTSS"
+
+  # Query selecting the relevant columns from JOP_API_MONITORING_ERR_DTLS.
+  query: |
+    SELECT
+      PG_NAME,
+      APINAME,
+      API_ENDPOINT_URL,
+      REQUEST_OBJ,
+      RESPONSE_OBJ,
+      API_ERROR_CODE AS ERROR_CODE,
+      API_ERROR_MSG AS ERROR_MSG,
+      CREATE_DATE,
+      ATTRIBUTE1 AS SERVICE_NAME,
+      ORDER_REF_NUM
+    FROM JOP_API_MONITORING_ERR_DTLS
+
+# Isolation Forest model parameters
+model:
+  contamination: 0.15  # Expected proportion of anomalies (15% - adjust based on your data)
+  random_state: 42
+  n_estimators: 100
+  max_samples: "auto"  # Can be "auto", int, or float
+
+# Visualization settings
+visualization:
+  figure_size: [14, 8]
+  dpi: 100
+  anomaly_color: "#FF4444"
+  normal_color: "#4444FF"
+  plot_format: "png"
+  output_prefix: "api-errors-table"
+
+

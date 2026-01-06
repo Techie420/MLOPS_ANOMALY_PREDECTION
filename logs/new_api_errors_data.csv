@@ -1,0 +1,11 @@
+APINAME,API_ENDPOINT_URL,REQUEST_OBJ,RESPONSE_OBJ,ERROR_CODE,ERROR_MSG,CREATE_DATE,SERVICE_NAME,ORDER_REF_NUM
+FetchBalance,/twid/fetchBalance,"{\"mobile\":\"8000000001\",\"amount\":250}","{\"status\":\"SUCCESS\",\"points\":150}",,"",2025-12-13 10:00:00,JOP_CORE_TWID,ORD101
+FetchBalance,/twid/fetchBalance,"{\"mobile\":\"8000000002\",\"amount\":300}","{\"status\":\"FAIL\",\"message\":\"No Points Found\",\"error_code\":\"10\"}",10,"No Points Found",2025-12-13 10:02:00,JOP_CORE_TWID,ORD102
+ProxyCall,/twid/fetchBalance,"{...}","",E_TIMEOUT,"handshake timed out after 10000ms",2025-12-13 10:03:30,JOP_CORE_TWID,ORD103
+ProxyCall,/twid/fetchBalance,"{...}","",E_CONN,"Connection prematurely closed BEFORE response",2025-12-13 10:05:00,JOP_CORE_TWID,ORD104
+FetchBalance,/twid/fetchBalance,"{\"mobile\":\"8000000003\",\"amount\":700}","{\"status\":\"FAIL\",\"message\":\"TWID Data not Found\",\"error_code\":\"E_DATA\"}",E_DATA,"TWID Data not Found",2025-12-13 10:06:00,JOP_CORE_TWID,ORD105
+FetchBalance,/twid/fetchBalance,"{\"mobile\":\"8000000004\",\"amount\":150}","{\"status\":\"SUCCESS\",\"points\":80}",,"",2025-12-13 10:07:00,JOP_CORE_TWID,ORD106
+FetchBalance,/twid/fetchBalance,"{\"mobile\":\"8000000005\",\"amount\":999}","{\"status\":\"FAIL\",\"message\":\"TWID system down\",\"error_code\":\"E_SYS\"}",E_SYS,"TWID system down",2025-12-13 10:08:00,JOP_CORE_TWID,ORD107
+FetchBalance,/twid/fetchBalance,"{\"mobile\":\"8000000006\",\"amount\":80}","{\"status\":\"SUCCESS\",\"points\":40}",,"",2025-12-13 10:09:00,JOP_CORE_TWID,ORD108
+
+

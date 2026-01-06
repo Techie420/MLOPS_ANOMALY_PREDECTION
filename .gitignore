@@ -192,3 +192,43 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+
+# Project-specific ignores
+# Models and trained artifacts
+models/*.pkl
+models/*.joblib
+*.pkl
+*.joblib
+
+# Output files (visualizations, reports)
+output/
+*.png
+*.jpg
+*.pdf
+
+# Log files and data
+logs/*.log
+logs/*.csv
+logs/*.json
+!logs/.gitkeep
+
+# Virtual environments
+.mlops/
+venv/
+env/
+.venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Feature metadata (can be regenerated, but you might want to commit it)
+# Uncomment the next line if you want to ignore feature metadata
+# models/feature_metadata.json
